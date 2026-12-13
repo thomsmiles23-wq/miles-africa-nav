@@ -13,8 +13,19 @@ jobs:
         with:
           flutter-version: '3.22.0'
           channel: 'stable'
+      - name: Backup your code
+        run: |
+          mkdir -p /tmp/backup
+          cp lib/main.dart /tmp/backup/main.dart
+          cp lib/config.dart /tmp/backup/config.dart
+          cp pubspec.yaml /tmp/backup/pubspec.yaml
       - name: Create Android project
-        run: flutter create . --project-name miles_africa_nav --org com.milesafrica.nav
+        run: flutter create --platforms=android --project-name miles_africa_nav --org com.milesafrica.nav .
+      - name: Restore your code
+        run: |
+          cp /tmp/backup/main.dart lib/main.dart
+          cp /tmp/backup/config.dart lib/config.dart
+          cp /tmp/backup/pubspec.yaml pubspec.yaml
       - name: Get packages
         run: flutter pub get
       - name: Build APK
