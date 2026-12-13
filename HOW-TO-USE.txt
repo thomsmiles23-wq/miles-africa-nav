@@ -1,0 +1,35 @@
+MILES AFRICA NAV - MISSING FILES - HOW TO USE
+
+1. In Spck Editor, create these files with EXACT names:
+   - .gitignore (in root, with dot at start)
+   - analysis_options.yaml (in root)
+   - android/build.gradle (in android folder - this is the ROOT one, different from android/app/build.gradle)
+
+2. For gradle-wrapper.jar:
+   - You CANNOT type this file, it is binary.
+   - FIX: In Spck, create a new Flutter project once, copy android/gradle/wrapper/gradle-wrapper.jar from it into this project.
+   - OR upload without it for now - GitHub web upload will still work, but GitHub Actions build needs it later.
+
+3. For gradle-wrapper.properties:
+   - Must be at android/gradle/wrapper/gradle-wrapper.properties
+   - Rename your gradle-wrapper_1.properties to this exact name and move it there.
+   - Content is already fixed in this zip.
+
+4. DO NOT upload local.properties or google-services.json if they have keys - keep them private.
+
+FOLDER STRUCTURE AFTER FIX:
+miles-africa-nav/
+  .gitignore
+  analysis_options.yaml
+  pubspec.yaml (rename from pubspec_1.yaml)
+  README.md
+  lib/main.dart
+  lib/config.dart
+  android/build.gradle (THIS FILE - new)
+  android/settings.gradle
+  android/gradle.properties
+  android/gradle/wrapper/gradle-wrapper.properties (renamed)
+  android/gradle/wrapper/gradle-wrapper.jar (copy from new project)
+  android/app/build.gradle (your existing build.gradle)
+  android/app/src/main/AndroidManifest.xml
+  android/app/src/main/kotlin/.../MainActivity.kt
